@@ -729,3 +729,47 @@ body,
 .back-home-btn:hover {
   background-color: #dcebe0;
 }
+
+
+
+.card-flotas-click {
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-flotas-click:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+
+/* TARJETA REPORTES CLICABLE */
+
+.card-reportes-click {
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-reportes-click:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.card-reportes-click:focus-visible {
+  outline: 3px solid #218838;
+  outline-offset: 3px;
+}
+
+.card-reportes-click {
+  cursor: pointer;
+  text-align: center;
+  font-family: inherit;
+  color: inherit;
+  border: none;
+  width: 100%;
+}
+
+.card-reportes-click:hover {
+  transform: translateY(-5px);
+  transition: 0.3s ease;
+}

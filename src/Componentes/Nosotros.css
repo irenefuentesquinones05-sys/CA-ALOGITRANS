@@ -1,0 +1,385 @@
+/* CONTENEDOR PRINCIPAL */
+.nosotros-pagina {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  font-family: Arial, sans-serif;
+}
+
+/* ================= 1. BANNER DE NOSOTROS ================= */
+.nosotros-banner {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.nosotros-banner-imagen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  object-position: center center;
+  display: block;
+}
+
+.nosotros-banner-contenido {
+  position: absolute;
+  z-index: 2;
+  top: 25px;
+  left: 4.2%;
+  width: 550px;
+  max-width: 48%;
+  text-align: left;
+}
+
+.nosotros-banner-contenido h1 {
+  margin: 0 0 8px !important;
+  padding: 0;
+  color: #073e20 !important;
+  font-size: 56px !important;
+  font-weight: 900 !important;
+  font-style: italic;
+  line-height: 1.08;
+  letter-spacing: -2px;
+  text-shadow: 0 1px 5px rgba(255, 255, 255, 0.75);
+}
+
+.nosotros-banner-contenido h1 span {
+  color: #078c36 !important;
+}
+
+.nosotros-banner-contenido p {
+  margin: 0;
+  padding: 0;
+  color: #080808 !important;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: left;
+  text-shadow: 0 1px 4px rgba(255, 255, 255, 0.8);
+}
+
+.nosotros-banner-contenido p strong {
+  font-weight: 800;
+}
+
+/* CONTENEDOR GENERAL INFERIOR */
+.nosotros-contenedor {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* ================= 2. MISIÓN Y VISIÓN ================= */
+.nosotros-mision-vision {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.mv-tarjeta {
+  background: linear-gradient(135deg, #e5f3e8 0%, #f1f8f2 100%);
+  border: 1px solid #cce3d1;
+  border-radius: 14px;
+  padding: 20px 26px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 3px 10px rgba(7, 62, 32, 0.05);
+}
+
+.mv-icono {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mv-icono svg {
+  width: 100%;
+  height: 100%;
+}
+
+.mv-texto h2 {
+  margin: 0 0 6px;
+  color: #073e20;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.mv-texto p {
+  margin: 0;
+  color: #1f2922;
+  font-size: 14.5px;
+  line-height: 1.35;
+}
+
+/* ================= 3. NUESTROS OBJETIVOS ================= */
+.nosotros-objetivos {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.objetivos-titulo-linea {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.objetivos-titulo-linea span {
+  flex: 1;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, #b8d8be, transparent);
+}
+
+.objetivos-titulo-linea h2 {
+  margin: 0;
+  color: #073e20;
+  font-size: 22px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.objetivos-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.objetivo-card {
+  background: #eaf5ec;
+  border: 1px solid #d1e7d5;
+  border-radius: 12px;
+  padding: 18px 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease;
+}
+
+.objetivo-card:hover {
+  transform: translateY(-3px);
+}
+
+.objetivo-icono {
+  width: 42px;
+  height: 42px;
+  margin-bottom: 8px;
+}
+
+.objetivo-icono svg {
+  width: 100%;
+  height: 100%;
+}
+
+.objetivo-card h3 {
+  margin: 0 0 6px;
+  color: #0b2e19;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.objetivo-card p {
+  margin: 0;
+  color: #2b382f;
+  font-size: 13.5px;
+  line-height: 1.3;
+}
+
+/* ================= 4. ¿POR QUÉ ELEGIR CAÑA LOGITRANS? ================= */
+.nosotros-por-que {
+  display: grid;
+  grid-template-columns: 40% 60%;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #cce3d1;
+  background: #f5faf6;
+  box-shadow: 0 4px 14px rgba(7, 62, 32, 0.08);
+  min-height: 220px;
+}
+
+.por-que-lista-contenedor {
+  display: flex;
+  flex-direction: column;
+  background: #f5faf6;
+  position: relative;
+  z-index: 2;
+}
+
+.por-que-header {
+  background: #0a4f26;
+  color: #ffffff;
+  padding: 12px 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom-right-radius: 28px;
+}
+
+.por-que-header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.por-que-lista {
+  list-style: none;
+  margin: 0;
+  padding: 16px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.por-que-lista li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #132a1c;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.check-circulo {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #138a3e;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* IMAGEN DERECHA CON CURVA */
+.por-que-imagen-contenedor {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  overflow: hidden;
+  /* Curva hacia la izquierda manteniendo espacio a la derecha para el texto */
+  clip-path: ellipse(115% 130% at 98% 50%);
+}
+
+.por-que-imagen-contenedor img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  display: block;
+}
+
+.por-que-frase {
+  position: absolute;
+  bottom: 22px;
+  right: 28px;
+  text-align: center;
+  transform: rotate(-3deg);
+}
+
+.por-que-frase p {
+  margin: 0;
+  color: #ffffff;
+  font-size: 27px;
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1.15;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+}
+
+/* ================= RESPONSIVE (PANTALLAS MEDIANAS) ================= */
+@media (max-width: 900px) {
+  .nosotros-banner {
+    height: 280px;
+  }
+
+  .nosotros-banner-contenido {
+    top: 25px;
+    left: 4%;
+  }
+
+  .nosotros-banner-contenido h1 {
+    font-size: 40px !important;
+  }
+
+  .nosotros-banner-contenido p {
+    font-size: 15px;
+  }
+
+  .nosotros-mision-vision {
+    grid-template-columns: 1fr;
+  }
+
+  .objetivos-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .nosotros-por-que {
+    grid-template-columns: 1fr;
+  }
+
+  .por-que-imagen-contenedor {
+    clip-path: none;
+    height: 220px;
+  }
+
+  .por-que-imagen-contenedor img {
+    object-position: right center;
+  }
+}
+
+/* ================= RESPONSIVE (CELULARES) ================= */
+@media (max-width: 600px) {
+  .nosotros-banner {
+    height: 280px;
+  }
+
+  .nosotros-banner-contenido {
+    top: 25px;
+    left: 5%;
+    width: 90%;
+    max-width: 90%;
+  }
+
+  .nosotros-banner-contenido h1 {
+    font-size: 38px !important;
+  }
+
+  .nosotros-banner-contenido p {
+    font-size: 15px;
+  }
+
+  .objetivos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .por-que-imagen-contenedor {
+    height: 190px;
+  }
+
+  .por-que-frase p {
+    font-size: 21px;
+  }
+}

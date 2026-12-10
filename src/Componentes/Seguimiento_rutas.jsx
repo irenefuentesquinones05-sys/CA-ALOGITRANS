@@ -1,47 +1,172 @@
+
 import { useState } from 'react';
 
-export default function SeguimientoRutas() {
-  const [camion, setCamion] = useState('Camión #1024');
-  const [velocidad, setVelocidad] = useState(60);
+import {
+  MapContainer,
+  TileLayer,
+  Marker,
+  Popup,
+  useMap
+} from 'react-leaflet';
 
-  const simularMovimiento = () => {
-    setVelocidad(Math.floor(Math.random() * (75 - 45 + 1)) + 45);
+import L from 'leaflet';
+
+import 'leaflet/dist/leaflet.css';
+import './Seguimiento_rutas.css';
+
+// Icono de los camiones
+const iconoCamion = new L.DivIcon({
+  className: 'camion-marcador',
+  html: '🚛',
+  iconSize: [35, 35],
+  iconAnchor: [17, 17]
+});
+
+// Coordenadas de ejemplo
+const camionesIniciales = [
+  {
+    id: 1024,
+    chofer: 'Carlos Mendoza',
+    lugar: 'Montero',
+    lat: -17.3387,
+    lng: -63.2505,
+    estado: 'En ruta'
+  },
+  {
+    id: 2048,
+    chofer: 'Luis Rojas',
+    lugar: 'Santa Cruz de la Sierra',
+    lat: -17.7833,
+    lng: -63.1821,
+    estado: 'En carga'
+  },
+  {
+    id: 3050,
+    chofer: 'Pedro Flores',
+    lugar: 'Warnes',
+    lat: -17.5103,
+    lng: -63.1667,
+    estado: 'En ruta'
+  },
+  {
+    id: 4050,
+    chofer: 'Juan Pérez',
+    lugar: 'Yapacaní',
+    lat: -17.4000,
+    lng: -63.8833,
+    estado: 'Entregado'
+  }
+];
+
+function MoverMapa({ posicion }) {
+  const mapa = useMap();
+
+  const centrar = () => {
+    mapa.flyTo(posicion, 10);
   };
 
   return (
-    <div className="card-box">
-      <div className="card-header-dark space-between">
-        <span>📍 Rastreo en Vivo</span>
-        <span className="status-online">● En línea</span>
-      </div>
+    <button
+      className="centrar-mapa"
+      onClick={centrar}
+    >
+      Centrar mapa
+    </button>
+  );
+}
 
-      <div className="map-mock">
-        <div className="truck-popup">
-          <strong>🚚 {camion}</strong>
-          <span>Velocidad: {velocidad} km/h</span>
+export default function SeguimientoRutas({ onVolverInicio }) {
+  const [camiones] = useState(camionesIniciales);
+
+  return (
+    <main className="seguimiento-page">
+
+      <header className="seguimiento-header">
+        <button onClick={onVolverInicio}>
+          ← Volver al inicio
+        </button>
+
+        <h1>Seguimiento de Camiones</h1>
+
+        <p>
+          Caña LogiTrans - Departamento de Santa Cruz
+        </p>
+      </header>
+
+      <section className="seguimiento-estadisticas">
+
+        <div>
+          <strong>{camiones.length}</strong>
+          <span>Camiones registrados</span>
         </div>
 
-        <svg viewBox="0 0 400 160" className="route-line">
-          <path
-            d="M 20 135 Q 130 120, 210 85 T 370 30"
-            fill="none"
-            stroke="#39ff14"
-            strokeWidth="6"
-            strokeLinecap="round"
+        <div>
+          <strong>
+            {camiones.filter(c => c.estado === 'En ruta').length}
+          </strong>
+          <span>En ruta</span>
+        </div>
+
+        <div>
+          <strong>
+            {camiones.filter(c => c.estado === 'En carga').length}
+          </strong>
+          <span>En carga</span>
+        </div>
+
+      </section>
+
+      <section className="mapa-contenedor">
+
+        <MapContainer
+          center={[-17.5, -63.3]}
+          zoom={8}
+          scrollWheelZoom={true}
+          className="mapa-santa-cruz"
+        >
+
+          <TileLayer
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           />
-          <circle cx="20" cy="135" r="7" fill="#1b5e20" />
-          <circle cx="370" cy="30" r="8" fill="#e53935" />
-        </svg>
 
-        <div className="map-controls">
-          <select value={camion} onChange={(e) => setCamion(e.target.value)}>
-            <option>Camión #1024</option>
-            <option>Camión #2048</option>
-            <option>Camión #3090</option>
-          </select>
-          <button onClick={simularMovimiento}>Actualizar GPS</button>
-        </div>
-      </div>
-    </div>
+          {camiones.map((camion) => (
+            <Marker
+              key={camion.id}
+              position={[camion.lat, camion.lng]}
+              icon={iconoCamion}
+            >
+              <Popup>
+                <strong>Camión #{camion.id}</strong>
+                <br />
+                Chofer: {camion.chofer}
+                <br />
+                Lugar: {camion.lugar}
+                <br />
+                Estado: {camion.estado}
+              </Popup>
+            </Marker>
+          ))}
+
+          <MoverMapa posicion={[-17.7833, -63.1821]} />
+
+        </MapContainer>
+
+      </section>
+
+      <section className="lista-camiones">
+        <h2>Camiones registrados</h2>
+
+        {camiones.map((camion) => (
+          <article key={camion.id}>
+            <h3>🚛 Camión #{camion.id}</h3>
+            <p>Chofer: {camion.chofer}</p>
+            <p>Ubicación: {camion.lugar}</p>
+            <p>Estado: {camion.estado}</p>
+          </article>
+        ))}
+      </section>
+
+    </main>
   );
 }

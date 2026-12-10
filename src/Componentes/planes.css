@@ -1,0 +1,869 @@
+
+/* ==========================================
+   PLANES - CAÑA LOGITRANS
+   DISEÑO PREMIUM EN TONOS VERDES
+========================================== */
+
+.plans-section {
+  min-height: 100vh;
+  padding: 25px 4%;
+  box-sizing: border-box;
+  background:
+    radial-gradient(circle at 50% 45%, #e0f2e5 0%, transparent 48%),
+    linear-gradient(135deg, #f6faf6, #eaf4ed);
+  font-family: Arial, Helvetica, sans-serif;
+  color: #183b29;
+  overflow: hidden;
+}
+
+/* ANIMACIONES */
+
+@keyframes plans-appear {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes plans-zoom {
+  from {
+    opacity: 0;
+    transform: scale(.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes plans-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes plans-shine {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes plans-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 #ffffff20;
+  }
+  50% {
+    box-shadow: 0 0 0 10px #ffffff00;
+  }
+}
+
+/* BOTÓN VOLVER */
+
+.plans-top-bar {
+  max-width: 1200px;
+  margin: 0 auto 15px;
+}
+
+.back-home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 17px;
+  border: 1px solid #b9d2c1;
+  border-radius: 30px;
+  background: #fff;
+  color: #17623d;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.back-home-btn:hover {
+  background: #17623d;
+  color: white;
+  transform: translateX(-5px);
+  box-shadow: 0 5px 15px #17623d25;
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+.plans-container {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 35px 35px;
+  border: 1px solid #e1eee4;
+  border-radius: 18px;
+  background: rgba(255,255,255,.65);
+  box-shadow: 0 15px 45px #164a2a0d;
+  overflow: hidden;
+  animation: plans-appear .7s ease both;
+}
+
+.plans-container::before {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  top: -220px;
+  right: -100px;
+  border-radius: 50%;
+  background: #b7dfc4;
+  filter: blur(80px);
+  opacity: .45;
+  pointer-events: none;
+}
+
+.plans-container::after {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  bottom: -220px;
+  left: -100px;
+  border-radius: 50%;
+  background: #8dcba1;
+  filter: blur(85px);
+  opacity: .3;
+  pointer-events: none;
+}
+
+/* PRESENTACIÓN */
+
+.plans-intro {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin-bottom: 55px;
+  animation: plans-appear .8s ease both;
+}
+
+.plans-mini-title {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: #25804c;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+.plans-intro h1 {
+  margin: 0;
+  color: #153c27;
+  font-size: clamp(38px, 6vw, 58px);
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.plans-intro p {
+  margin: 13px auto 0;
+  max-width: 550px;
+  color: #718278;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.plans-decoration {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 20px;
+}
+
+.plans-decoration span {
+  width: 22px;
+  height: 5px;
+  border-radius: 10px;
+  background: #70b887;
+}
+
+.plans-decoration span:nth-child(2) {
+  width: 42px;
+  background: #17623d;
+}
+
+/* TARJETAS */
+
+.plans-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 24px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+/* TARJETA INDIVIDUAL */
+
+.plan-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 380px;
+  padding: 28px 23px 25px;
+  border: 1px solid #b9cbbd;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 7px 20px #153c2710;
+  text-align: center;
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease,
+    border-color .35s ease;
+  animation: plans-appear .7s ease both;
+}
+
+.plan-card-1 {
+  animation-delay: .1s;
+}
+
+.plan-card-2 {
+  animation-delay: .25s;
+}
+
+.plan-card-3 {
+  animation-delay: .4s;
+}
+
+.plan-card:hover {
+  transform: translateY(-10px);
+  border-color: #288552;
+  box-shadow: 0 18px 35px #164a2a20;
+}
+
+/* ETIQUETAS */
+
+.plan-label,
+.badge-popular {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 115px;
+  padding: 8px 17px;
+  border-radius: 30px;
+  background: #287b49;
+  border: 1px solid #1c693b;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px #17623d25;
+}
+
+.badge-popular {
+  background: #168b55;
+  border-color: #168b55;
+  min-width: 135px;
+}
+
+/* ICONOS */
+
+.plan-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 62px;
+  height: 62px;
+  margin: 4px auto 13px;
+  border-radius: 18px;
+  background: #e7f4e9;
+  font-size: 29px;
+  transition: transform .35s ease;
+}
+
+.plan-card:hover .plan-icon {
+  transform: translateY(-5px) rotate(-5deg);
+}
+
+/* NOMBRES */
+
+.plan-card h2 {
+  margin: 0;
+  color: #234b31;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.plan-description {
+  min-height: 43px;
+  margin: 10px 0 13px;
+  color: #758278;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* SEPARADORES */
+
+.plan-divider {
+  width: 100%;
+  height: 1px;
+  margin: 7px 0;
+  background: #dce7de;
+}
+
+/* PRECIOS */
+
+.plan-price {
+  margin: 8px 0;
+  color: #183d29;
+  font-size: clamp(25px, 3vw, 32px);
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.plan-price small {
+  color: #718077;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* BENEFICIOS */
+
+.plan-benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin: 17px 0 25px;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.plan-benefits li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #46584c;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.benefit-check {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #1b7744;
+  color: white;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+/* BOTONES */
+
+.plan-button {
+  width: 100%;
+  margin-top: auto;
+  padding: 12px 15px;
+  border: 1px solid #17623d;
+  border-radius: 30px;
+  background: #17623d;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform .3s ease,
+    background .3s ease,
+    box-shadow .3s ease;
+}
+
+.plan-button:hover {
+  background: #238750;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px #17623d30;
+}
+
+.plan-button:active {
+  transform: scale(.97);
+}
+
+/* TARJETA CENTRAL DESTACADA */
+
+.plan-card.popular {
+  min-height: 420px;
+  padding-top: 34px;
+  padding-bottom: 29px;
+  border: 2px solid #17623d;
+  background: linear-gradient(150deg, #1b7542, #105b34);
+  color: white;
+  box-shadow: 0 17px 35px #17623d35;
+  transform: translateY(-12px);
+}
+
+.plan-card.popular:hover {
+  transform: translateY(-20px) scale(1.015);
+  box-shadow: 0 23px 40px #17623d40;
+}
+
+.plan-card.popular .plan-icon {
+  background: #ffffff20;
+  color: white;
+}
+
+.plan-card.popular h2,
+.plan-card.popular .plan-price {
+  color: white;
+}
+
+.plan-card.popular .plan-description,
+.plan-card.popular .plan-price small {
+  color: #d7ecdd;
+}
+
+.plan-card.popular .plan-divider {
+  background: #ffffff35;
+}
+
+.plan-card.popular .plan-benefits li {
+  color: #f0f8f2;
+}
+
+.plan-card.popular .benefit-check {
+  background: white;
+  color: #17623d;
+}
+
+.plan-button-featured {
+  border-color: white;
+  background: white;
+  color: #17623d;
+}
+
+.plan-button-featured:hover {
+  background: #e5f4e9;
+  color: #105b34;
+  box-shadow: 0 8px 20px #00000020;
+}
+
+/* PLAN ACTIVO */
+
+.plan-card.selected {
+  border: 2px solid #168b55;
+}
+
+.plan-card.popular.selected {
+  border-color: #8ce0a9;
+}
+
+.plan-active-text {
+  margin-top: 10px;
+  color: #168b55;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.plan-card.popular .plan-active-text {
+  color: #d6f4df;
+}
+
+/* TEXTO INFERIOR */
+
+.plans-bottom-text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  margin-top: 40px;
+  color: #708077;
+  font-size: 11px;
+  text-align: center;
+}
+
+.plans-bottom-text span {
+  font-size: 17px;
+  animation: plans-float 3s ease-in-out infinite;
+}
+
+.plans-bottom-text p {
+  margin: 0;
+}
+
+/* ==========================================
+   MODAL DE SUSCRIPCIÓN
+========================================== */
+
+.plans-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+  overflow-y: auto;
+  background: #0b281bd9;
+  backdrop-filter: blur(7px);
+  animation: plans-zoom .25s ease both;
+}
+
+.plan-modal {
+  position: relative;
+  width: 100%;
+  max-width: 550px;
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 27px;
+  border: 1px solid #d9e9dd;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 20px 60px #00000035;
+  animation: plans-zoom .35s ease both;
+}
+
+.plan-modal-header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 22px;
+  padding-bottom: 17px;
+  border-bottom: 1px solid #e1ebe3;
+}
+
+.plan-modal-eyebrow {
+  color: #23804a;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.plan-modal-header h3 {
+  margin: 0;
+  padding-right: 30px;
+  color: #19462d;
+  font-size: 21px;
+}
+
+.plan-modal-price {
+  color: #25804c;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.plan-close-button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: #eaf4ed;
+  color: #17623d;
+  font-size: 22px;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.plan-close-button:hover {
+  transform: rotate(90deg);
+  background: #d5eadb;
+}
+
+/* FORMULARIO */
+
+.plan-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.plan-modal .field-label {
+  display: block;
+  margin-bottom: 2px;
+  color: #435c4a;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.plan-modal form input,
+.plan-modal form select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 12px 13px;
+  border: 1px solid #d5e3d8;
+  border-radius: 8px;
+  outline: none;
+  background: #fbfdfb;
+  color: #263b2d;
+  font-size: 13px;
+  transition: .25s ease;
+}
+
+.plan-modal form input:focus,
+.plan-modal form select:focus {
+  border-color: #23804a;
+  box-shadow: 0 0 0 4px #23804a18;
+}
+
+/* AVATARES */
+
+.avatar-selector-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  margin-bottom: 7px;
+}
+
+.avatar-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 11px 5px;
+  border: 1px solid #dce8df;
+  border-radius: 10px;
+  background: #f8fbf8;
+  color: #46584c;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.avatar-option:hover {
+  transform: translateY(-3px);
+  border-color: #23804a;
+}
+
+.avatar-option.is-chosen {
+  border: 2px solid #23804a;
+  background: #e5f3e9;
+  color: #17623d;
+  box-shadow: 0 4px 12px #17623d15;
+}
+
+.avatar-emoji {
+  font-size: 25px;
+}
+
+.avatar-name {
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* CAMPOS DOBLES */
+
+.two-inputs-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.two-inputs-row > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+/* BOTONES DEL FORMULARIO */
+
+.plan-modal .auth-modal-btns {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.plan-modal .auth-modal-btns button {
+  min-width: 125px;
+  padding: 12px 17px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.plan-modal .login-btn {
+  border: 1px solid #cbdacf;
+  background: white;
+  color: #45604d;
+}
+
+.plan-modal .register-btn {
+  border: 1px solid #17623d;
+  background: #17623d;
+  color: white;
+}
+
+.plan-modal .auth-modal-btns button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px #17623d20;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 900px) {
+  .plans-container {
+    padding: 35px 20px;
+  }
+
+  .plans-grid {
+    gap: 15px;
+  }
+
+  .plan-card {
+    padding: 25px 15px;
+  }
+
+  .plan-card.popular {
+    min-height: 420px;
+  }
+
+  .plan-card h2 {
+    font-size: 17px;
+  }
+
+  .plan-benefits li {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 700px) {
+  .plans-grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    gap: 35px;
+  }
+
+  .plan-card,
+  .plan-card.popular {
+    min-height: auto;
+    padding: 30px 25px 25px;
+    transform: none;
+  }
+
+  .plan-card.popular:hover,
+  .plan-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .plans-intro {
+    margin-bottom: 45px;
+  }
+
+  .plans-bottom-text {
+    margin-top: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .plans-section {
+    padding: 15px 10px;
+  }
+
+  .plans-container {
+    padding: 35px 15px 25px;
+    border-radius: 12px;
+  }
+
+  .plans-intro h1 {
+    font-size: 39px;
+  }
+
+  .plans-intro p {
+    font-size: 12px;
+  }
+
+  .plan-modal {
+    padding: 19px;
+  }
+
+  .avatar-selector-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .two-inputs-row {
+    grid-template-columns: 1fr;
+  }
+
+  .plan-modal .auth-modal-btns {
+    flex-direction: column-reverse;
+  }
+
+  .plan-modal .auth-modal-btns button {
+    width: 100%;
+  }
+}
+
+/* RESPETAR PREFERENCIA DE MOVIMIENTO */
+
+@media (prefers-reduced-motion: reduce) {
+  .plans-section *,
+  .plans-section *::before,
+  .plans-section *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* ==========================================
+   IMÁGENES DE LOS AVATARES
+========================================== */
+
+.avatar-option {
+  min-height: 105px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  padding: 10px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Tamaño de las imágenes */
+.avatar-image {
+  width: 58px;
+  height: 58px;
+  min-width: 58px;
+  min-height: 58px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+  border: 2px solid #c5dfcc;
+  display: block;
+}
+
+/* Imagen seleccionada */
+.avatar-option.is-chosen .avatar-image {
+  border: 3px solid #17623d;
+  box-shadow: 0 0 0 3px #b9dfc3;
+  transform: scale(1.05);
+}
+
+/* Nombre debajo de la imagen */
+.avatar-name {
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  color: #17623d;
+}

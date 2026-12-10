@@ -1,0 +1,666 @@
+
+/* ===== CONTENEDOR PRINCIPAL ===== */
+.clt-alertas-page {
+  width: 100%;
+  max-width: 1500px;
+  margin: 20px auto;
+  padding: 25px;
+  background: #f4faf5;
+  border: 1px solid #cce5d3;
+  border-radius: 20px;
+  font-family: Arial, sans-serif;
+  color: #123d27;
+  box-sizing: border-box;
+}
+
+/* ===== CABECERA ===== */
+.clt-header-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.clt-titulo-con-linea {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.clt-titulo-con-linea h1 {
+  font-size: 27px;
+  font-weight: 800;
+  color: #064e2c;
+  margin: 0;
+}
+
+.clt-linea-decor {
+  width: 40px;
+  height: 1px;
+  background: #75a88a;
+}
+
+.clt-subtitulo {
+  margin-top: 10px;
+  color: #334b3d;
+  font-size: 15px;
+}
+
+.clt-status-bar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.clt-chip-hora,
+.clt-chip-live {
+  padding: 12px 15px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+  background: white;
+  border: 1px solid #cce5d3;
+  white-space: nowrap;
+}
+
+.clt-chip-live {
+  background: #dcfce7;
+  color: #08783c;
+  border-color: #86efac;
+}
+
+/* ===== CUATRO COLUMNAS ===== */
+.clt-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* ===== TARJETAS ===== */
+.clt-card-panel {
+  background: white;
+  border: 1px solid #cce5d3;
+  border-radius: 17px;
+  padding: 16px;
+  min-width: 0;
+  min-height: 480px;
+  box-shadow: 0 4px 12px rgba(0, 70, 30, 0.04);
+}
+
+.clt-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 50px;
+  border-bottom: 1px solid #dceee1;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+}
+
+.clt-card-head h2 {
+  font-size: 16px;
+  font-weight: 800;
+  text-align: center;
+  margin: 0;
+  color: #064e2c;
+}
+
+.clt-card-head h2 span {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.clt-icon-box {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+}
+
+.clt-icon-warn {
+  background: #fef3c7;
+}
+
+.clt-icon-green {
+  background: #dcfce7;
+}
+
+.clt-icon-blue {
+  background: #dbeafe;
+}
+
+.clt-icon-sky {
+  background: #e0f2fe;
+}
+
+/* ===== FILTROS DE RUTAS ===== */
+.clt-mini-filtros {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.clt-mini-btn {
+  padding: 6px 13px;
+  border: 1px solid #cce5d3;
+  background: #f4faf5;
+  color: #155c34;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.clt-mini-btn.is-active {
+  background: #07572c;
+  color: white;
+}
+
+/* ===== LISTA DE RUTAS ===== */
+.clt-rutas-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.clt-ruta-item {
+  background: #f4faf5;
+  border: 1px solid #d6eadb;
+  padding: 12px;
+  border-radius: 12px;
+}
+
+.clt-ruta-item p {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0 0 8px;
+  color: #263d30;
+}
+
+.clt-ruta-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+.clt-ruta-meta small {
+  color: #647568;
+  font-size: 11px;
+}
+
+.clt-badge-estado {
+  padding: 9px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.is-precaucion {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.is-despejado {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.is-demoras {
+  background: #fef3c7;
+  color: #a16207;
+}
+
+.clt-ver-mas-link {
+  margin-top: 15px;
+  background: none;
+  border: none;
+  color: #07572c;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ===== MERCADO DE LA CAÑA ===== */
+.clt-metric-main {
+  text-align: center;
+  padding: 8px 0 15px;
+}
+
+.clt-metric-valor {
+  font-size: 32px;
+  font-weight: 800;
+  color: #064e2c;
+}
+
+.clt-metric-valor small {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.clt-metric-delta {
+  color: #15803d;
+  font-weight: 700;
+  margin: 8px;
+  font-size: 13px;
+}
+
+.clt-metric-note {
+  font-size: 12px;
+  color: #647568;
+  line-height: 1.5;
+}
+
+.clt-chart-box {
+  background: #f4faf5;
+  border: 1px solid #dceee1;
+  padding: 12px;
+  border-radius: 12px;
+}
+
+.clt-tendencia-row {
+  text-align: center;
+  color: #08783c;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.clt-chart-label {
+  text-align: center;
+  font-size: 12px;
+  margin: 12px 0;
+  color: #647568;
+}
+
+.clt-chart-body {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.clt-y-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #647568;
+}
+
+.clt-svg-chart {
+  width: 100%;
+  height: 100px;
+  overflow: visible;
+}
+
+.clt-x-axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #647568;
+}
+
+/* ===== COMBUSTIBLE ===== */
+.clt-micro-etiqueta {
+  font-size: 13px;
+}
+
+.clt-alerta-linea {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 11px;
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.clt-alerta-linea p {
+  margin: 0;
+}
+
+.clt-alerta-linea.ok {
+  background: #edf9f0;
+  border: 1px solid #b5e6c3;
+}
+
+.clt-alerta-linea.warn {
+  background: #fef9c3;
+  border: 1px solid #fde047;
+  color: #92400e;
+}
+
+.clt-bullet-ok {
+  width: 10px;
+  height: 10px;
+  min-width: 10px;
+  border-radius: 50%;
+  background: #16a34a;
+}
+
+.clt-vivo-card {
+  background: #f4faf5;
+  border: 1px solid #dceee1;
+  border-radius: 12px;
+  text-align: center;
+  padding: 15px;
+  margin-top: 10px;
+}
+
+.clt-vivo-pill {
+  display: inline-block;
+  background: #ffe4e6;
+  color: #be123c;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.clt-surtidor-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+/* ===== CLIMA ===== */
+.clt-clima-hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  padding: 10px;
+}
+
+.clt-clima-temp {
+  font-size: 34px;
+  font-weight: 800;
+  color: #064e2c;
+}
+
+.clt-clima-desc {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.clt-clima-specs {
+  text-align: center;
+  font-size: 12px;
+  color: #647568;
+  padding: 12px 0;
+  border-bottom: 1px solid #dceee1;
+  line-height: 1.5;
+}
+
+.clt-clima-aviso {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  padding: 12px;
+  border-radius: 11px;
+  margin: 10px 0;
+  font-size: 12px;
+  color: #92400e;
+}
+
+.clt-clima-aviso p {
+  margin: 0;
+}
+
+.clt-pronostico-title {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  margin: 15px 0 12px;
+}
+
+.clt-pronostico-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.clt-dia-box {
+  background: #f4faf5;
+  border: 1px solid #dceee1;
+  border-radius: 11px;
+  padding: 12px 5px;
+  text-align: center;
+  min-width: 0;
+}
+
+.clt-dia-lbl {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.clt-dia-ico {
+  margin: 12px 0;
+}
+
+.clt-dia-tmp {
+  font-size: 15px;
+  font-weight: 800;
+  color: #064e2c;
+}
+
+.clt-dia-txt {
+  font-size: 10px;
+  margin-top: 8px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* ===== BARRA INFERIOR ===== */
+.clt-footer-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  background: #eaf5ec;
+  border: 1px solid #cce5d3;
+  border-radius: 14px;
+  padding: 17px;
+  margin-top: 22px;
+}
+
+.clt-footer-msg {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.clt-footer-ico {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background: #f59e0b;
+  color: white;
+  font-weight: 800;
+}
+
+.clt-footer-msg strong {
+  font-size: 13px;
+}
+
+.clt-footer-msg p {
+  font-size: 12px;
+  color: #647568;
+  margin-bottom: 0;
+}
+
+.clt-footer-btns {
+  display: flex;
+  gap: 9px;
+}
+
+.clt-btn-verde,
+.clt-btn-claro {
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.clt-btn-verde {
+  background: #07572c;
+  color: white;
+  border: 1px solid #07572c;
+}
+
+.clt-btn-claro {
+  background: white;
+  color: #07572c;
+  border: 1px solid #a8cbb2;
+}
+
+.clt-btn-verde:hover {
+  background: #064522;
+}
+
+.clt-btn-claro:hover {
+  background: #edf9f0;
+}
+
+/* ===== OCULTAR OFERTAS ===== */
+.clt-ofertas-seccion {
+  display: none !important;
+}
+
+/* ===== HISTORIAL ===== */
+.clt-historial-panel {
+  background: white;
+  border: 1px solid #cce5d3;
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 15px;
+}
+
+.clt-historial-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.clt-historial-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.clt-hist-btn {
+  padding: 9px 12px;
+  border: 1px solid #cce5d3;
+  border-radius: 8px;
+  background: #f4faf5;
+  cursor: pointer;
+}
+
+.clt-hist-btn.activo {
+  background: #07572c;
+  color: white;
+}
+
+/* ===== MODAL ===== */
+.clt-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.clt-modal-card {
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 450px;
+}
+
+.clt-modal-card form,
+.clt-modal-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.clt-modal-card form {
+  gap: 18px;
+}
+
+.clt-modal-card input,
+.clt-modal-card select,
+.clt-modal-card textarea {
+  padding: 11px;
+  border: 1px solid #cce5d3;
+  border-radius: 8px;
+}
+
+.clt-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1100px) {
+  .clt-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .clt-header-banner {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 650px) {
+  .clt-alertas-page {
+    padding: 12px;
+    margin: 10px auto;
+  }
+
+  .clt-grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .clt-footer-banner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .clt-footer-btns {
+    flex-direction: column;
+  }
+
+  .clt-status-bar {
+    flex-wrap: wrap;
+  }
+
+  .clt-titulo-con-linea h1 {
+    font-size: 21px;
+    text-align: center;
+  }
+
+  .clt-linea-decor {
+    width: 18px;
+  }
+}

@@ -1,0 +1,681 @@
+
+/* =========================================
+   FONDO GENERAL
+========================================= */
+
+.flotas-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 35px 6% 55px;
+  box-sizing: border-box;
+  background:
+    radial-gradient(ellipse at 95% 5%, rgba(145, 199, 133, 0.18), transparent 28%),
+    linear-gradient(135deg, #edf6ed, #f7faf7 55%, #e9f4e9);
+  color: #183b24;
+  font-family: Arial, sans-serif;
+}
+
+/* =========================================
+   ENCABEZADO
+========================================= */
+
+.flotas-header {
+  max-width: 1250px;
+  margin: 0 auto 35px;
+  text-align: center;
+}
+
+.flotas-logo {
+  font-size: 54px;
+  line-height: 1.1;
+  margin-bottom: 5px;
+}
+
+.flotas-header h1 {
+  color: #14532d;
+  font-size: 36px;
+  font-weight: 800;
+  margin: 0 0 10px;
+}
+
+.flotas-header p {
+  color: #607366;
+  font-size: 18px;
+  margin: 0 0 28px;
+}
+
+.btn-volver {
+  background: #07552b;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 27px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.btn-volver:hover {
+  background: #063f21;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   TARJETAS DE RESUMEN
+========================================= */
+
+.flotas-resumen {
+  width: 100%;
+  max-width: 1450px;
+  margin: 0 auto 20px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.resumen-card {
+  min-height: 135px;
+  padding: 20px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #e0e9e1;
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(25, 65, 35, 0.09);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.resumen-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 23px rgba(25, 65, 35, 0.13);
+}
+
+.resumen-icono {
+  min-width: 85px;
+  text-align: center;
+  font-size: 60px;
+  line-height: 1;
+}
+
+.icono-total {
+  color: #07552b;
+}
+
+.icono-carga {
+  color: #c27b19;
+}
+
+.icono-ruta {
+  color: #07552b;
+}
+
+.icono-entregado {
+  width: 72px;
+  height: 72px;
+  min-width: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #079447;
+  color: white;
+  font-size: 54px;
+  font-weight: bold;
+}
+
+.resumen-contenido {
+  text-align: center;
+}
+
+.resumen-contenido h3 {
+  color: #53675a;
+  font-size: 19px;
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.resumen-contenido p {
+  color: #07552b;
+  font-size: 42px;
+  line-height: 1;
+  font-weight: 800;
+  margin: 0;
+}
+
+/* =========================================
+   BOTÓN REGISTRAR
+========================================= */
+
+.flotas-acciones {
+  max-width: 1450px;
+  margin: 0 auto 28px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-registrar {
+  background: #07843e;
+  color: white;
+  border: none;
+  border-radius: 13px;
+  padding: 16px 25px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 100, 45, 0.12);
+  transition: 0.2s ease;
+}
+
+.btn-registrar:hover {
+  background: #056b32;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   FORMULARIO
+========================================= */
+
+.form-flota {
+  max-width: 1200px;
+  margin: 0 auto 35px;
+  padding: 28px;
+  box-sizing: border-box;
+  background: white;
+  border: 1px solid #e1ebe2;
+  border-radius: 17px;
+  box-shadow: 0 5px 18px rgba(25, 65, 35, 0.08);
+}
+
+.form-flota h2 {
+  margin: 0 0 24px;
+  color: #14532d;
+  font-size: 23px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 22px;
+}
+
+.form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #34513d;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.form-flota input,
+.form-flota select {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 13px;
+  box-sizing: border-box;
+  border: 1px solid #cbd9cd;
+  border-radius: 9px;
+  background: #fbfdfb;
+  color: #183b24;
+  font-size: 15px;
+}
+
+.form-flota input:focus,
+.form-flota select:focus {
+  outline: none;
+  border-color: #16803b;
+  box-shadow: 0 0 0 3px rgba(22, 128, 59, 0.12);
+}
+
+.form-botones {
+  display: flex;
+  gap: 12px;
+  margin-top: 23px;
+}
+
+.form-botones button {
+  min-width: 150px;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 9px;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-guardar {
+  background: #07843e;
+}
+
+.btn-guardar:hover {
+  background: #056b32;
+}
+
+.btn-cancelar {
+  background: #68766c;
+}
+
+.btn-cancelar:hover {
+  background: #4c5b50;
+}
+
+/* =========================================
+   TITULO DE UNIDADES
+========================================= */
+
+.titulo-unidades {
+  max-width: 700px;
+  margin: 25px auto 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  color: #14532d;
+  font-size: 28px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.titulo-unidades span {
+  flex: 1;
+  height: 3px;
+  background: #16803b;
+  border-radius: 5px;
+}
+
+/* =========================================
+   LISTA DE CAMIONES
+========================================= */
+
+.flotas-grid {
+  max-width: 1450px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.flota-card {
+  min-width: 0;
+  padding: 20px 28px 18px;
+  box-sizing: border-box;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid #e0e9e1;
+  border-radius: 19px;
+  box-shadow: 0 6px 18px rgba(25, 65, 35, 0.09);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.flota-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 23px rgba(25, 65, 35, 0.13);
+}
+
+.flota-icono {
+  font-size: 55px;
+  line-height: 1.2;
+  margin-bottom: 5px;
+}
+
+.flota-titulo {
+  color: #14532d;
+  font-size: 25px;
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+
+.flota-datos {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  color: #526357;
+  font-size: 17px;
+}
+
+.flota-datos p {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.flota-datos p > span {
+  display: inline-block;
+  width: 30px;
+  margin-right: 7px;
+  color: #07843e;
+}
+
+.flota-datos strong {
+  color: #244c30;
+}
+
+/* =========================================
+   ESTADO DEL CAMIÓN
+========================================= */
+
+.flota-estado {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 13px 0 16px;
+  color: #14532d;
+  font-size: 16px;
+}
+
+.select-estado {
+  padding: 9px 13px;
+  border: 1px solid #cbd8cd;
+  border-radius: 22px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #183b24;
+}
+
+.estado-carga {
+  background: #fff0c9;
+  border-color: #e5a42e;
+}
+
+.estado-ruta {
+  background: #e2efff;
+  border-color: #65a5ee;
+}
+
+.estado-entregado {
+  background: #dcf6e4;
+  border-color: #59b879;
+}
+
+/* =========================================
+   BOTONES EDITAR Y ELIMINAR
+========================================= */
+
+.flota-botones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.flota-botones button {
+  min-height: 48px;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.btn-editar {
+  background: #2869ad;
+}
+
+.btn-editar:hover {
+  background: #1b518b;
+}
+
+.btn-eliminar {
+  background: #df3f3f;
+}
+
+.btn-eliminar:hover {
+  background: #bd2929;
+}
+
+/* =========================================
+   CUANDO NO HAY CAMIONES
+========================================= */
+
+.flotas-vacio {
+  max-width: 700px;
+  margin: 25px auto;
+  padding: 35px;
+  text-align: center;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 5px 18px rgba(25, 65, 35, 0.08);
+}
+
+.flotas-vacio div {
+  font-size: 55px;
+}
+
+.flotas-vacio h3 {
+  color: #14532d;
+}
+
+.flotas-vacio p {
+  color: #647568;
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (max-width: 1050px) {
+  .flotas-page {
+    padding-left: 3%;
+    padding-right: 3%;
+  }
+
+  .flotas-resumen {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .flotas-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   CELULARES
+========================================= */
+
+@media (max-width: 600px) {
+  .flotas-page {
+    padding: 25px 14px 40px;
+  }
+
+  .flotas-header h1 {
+    font-size: 28px;
+  }
+
+  .flotas-header p {
+    font-size: 15px;
+  }
+
+  .flotas-resumen {
+    gap: 10px;
+  }
+
+  .resumen-card {
+    min-height: 110px;
+    padding: 12px 7px;
+    gap: 5px;
+    flex-direction: column;
+  }
+
+  .resumen-icono {
+    min-width: auto;
+    font-size: 35px;
+  }
+
+  .icono-entregado {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    font-size: 30px;
+  }
+
+  .resumen-contenido h3 {
+    font-size: 13px;
+  }
+
+  .resumen-contenido p {
+    font-size: 28px;
+  }
+
+  .flotas-acciones {
+    justify-content: stretch;
+  }
+
+  .btn-registrar {
+    width: 100%;
+  }
+
+  .titulo-unidades {
+    font-size: 21px;
+    gap: 10px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-flota {
+    padding: 18px;
+  }
+
+  .flota-card {
+    padding: 20px 14px;
+  }
+
+  .flota-titulo {
+    font-size: 22px;
+  }
+
+  .flota-datos {
+    font-size: 15px;
+  }
+
+  .flota-botones {
+    gap: 8px;
+  }
+
+  .flota-botones button {
+    font-size: 13px;
+    padding: 10px 5px;
+  }
+
+  .form-botones {
+    flex-direction: column;
+  }
+
+  .form-botones button {
+    width: 100%;
+  }
+}
+
+
+
+/* =====================================
+   REGISTRO DE HORARIOS DE LOS VIAJES
+===================================== */
+
+.flota-horarios {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 18px 0;
+  padding: 14px;
+  border: 1px solid #d7e9dc;
+  border-radius: 12px;
+  background: #f4faf5;
+}
+
+.horario-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px;
+  border-radius: 9px;
+  background: #ffffff;
+}
+
+.horario-icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: #e1f1e5;
+  font-size: 17px;
+}
+
+.horario-item strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #17623d;
+  font-size: 12px;
+}
+
+.horario-item p {
+  margin: 0;
+  color: #4c5d51;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.horario-partida {
+  border-left: 3px solid #25804c;
+}
+
+.horario-llegada {
+  border-left: 3px solid #168b55;
+}
+
+/* Selector de estado */
+.select-estado {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #c8dfce;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  outline: none;
+}
+
+.estado-carga {
+  background: #fff5dc;
+  color: #8a5b00;
+}
+
+.estado-ruta {
+  background: #e1f0ff;
+  color: #145b91;
+}
+
+.estado-entregado {
+  background: #dff3e5;
+  color: #17623d;
+}
+
+.select-estado:focus {
+  border-color: #23804a;
+  box-shadow: 0 0 0 3px #23804a20;
+}
+
+/* Diseño adaptable */
+@media (max-width: 480px) {
+  .flota-horarios {
+    padding: 10px;
+  }
+
+  .horario-item p {
+    font-size: 10px;
+  }
+}

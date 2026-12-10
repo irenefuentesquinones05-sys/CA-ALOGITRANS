@@ -1,0 +1,366 @@
+
+/* =========================================
+   PANTALLA DE CONTACTO
+   Todos los estilos están aislados para
+   no modificar Inicio, Planes ni Nosotros.
+========================================= */
+
+.contacto-page {
+  width: 100%;
+  min-height: calc(100vh - 75px);
+  box-sizing: border-box;
+  padding: 22px 2.5% 35px;
+  background: linear-gradient(135deg, #f0faf3, #f7fbf8, #eaf8ef);
+  color: #173d2a;
+  text-align: center;
+}
+
+/* Botón volver */
+
+.contacto-top {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 17px;
+}
+
+.contacto-back-btn {
+  border: 1px solid #d4e7d9;
+  border-radius: 30px;
+  background: #ffffff;
+  color: #174c2b;
+  padding: 10px 19px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 60, 25, 0.08);
+  transition: 0.25s;
+}
+
+.contacto-back-btn:hover {
+  background: #e5f5e9;
+  transform: translateY(-2px);
+}
+
+/* Banner verde */
+
+.contacto-banner {
+  width: 100%;
+  min-height: 110px;
+  box-sizing: border-box;
+  padding: 20px 35px;
+  border-radius: 13px 13px 0 0;
+  background: linear-gradient(110deg, #07502f, #07965b, #60c94d);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0, 75, 35, 0.12);
+}
+
+.contacto-banner::before,
+.contacto-banner::after {
+  content: "";
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.contacto-banner::before {
+  left: 28%;
+  top: -110px;
+}
+
+.contacto-banner::after {
+  right: 22%;
+  bottom: -140px;
+}
+
+.contacto-banner-title {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.contacto-star {
+  font-size: 43px;
+  color: #ffe36b;
+  text-shadow: 0 2px 8px rgba(255, 221, 70, 0.5);
+}
+
+.contacto-banner h1 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.contacto-banner p {
+  margin: 5px 0 0;
+  color: #f0fff4;
+  font-size: 17px;
+}
+
+.contacto-message-icon {
+  font-size: 23px;
+  font-weight: 900;
+  background: rgba(255, 255, 255, 0.2);
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+/* Contenedor de tarjetas */
+
+.contacto-cards {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 40px 24px 25px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 23px;
+  background: rgba(255, 255, 255, 0.75);
+}
+
+/* Tarjetas */
+
+.contacto-card {
+  min-height: 350px;
+  box-sizing: border-box;
+  padding: 32px 22px 24px;
+  border-radius: 17px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  position: relative;
+  box-shadow: 0 7px 16px rgba(0, 0, 0, 0.09);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.contacto-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 23px rgba(0, 0, 0, 0.12);
+}
+
+.contacto-card-phone {
+  background: linear-gradient(145deg, #e8fbff, #d8f5f8);
+  border: 1px solid #c8edf2;
+}
+
+.contacto-card-whatsapp {
+  background: linear-gradient(145deg, #ffffff, #effff1);
+  border: 2px solid #2ca879;
+  box-shadow: 0 7px 20px rgba(0, 145, 85, 0.13);
+}
+
+.contacto-card-email {
+  background: linear-gradient(145deg, #f7f0ff, #eee8ff);
+  border: 1px solid #e0d4f5;
+}
+
+/* Círculos de iconos */
+
+.contacto-icon-circle {
+  width: 105px;
+  height: 105px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
+  box-shadow:
+    inset 0 3px 7px rgba(255, 255, 255, 0.6),
+    0 5px 12px rgba(0, 0, 0, 0.15);
+}
+
+.contacto-icon-circle svg {
+  width: 48px;
+  height: 48px;
+  fill: none;
+  stroke: white;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.phone-circle {
+  background: linear-gradient(145deg, #67d5f3, #168ec7);
+}
+
+.whatsapp-circle {
+  background: linear-gradient(145deg, #63e59b, #06a95c);
+}
+
+.email-circle {
+  background: linear-gradient(145deg, #c99af7, #8051ce);
+}
+
+/* Texto de tarjetas */
+
+.contacto-card h2 {
+  margin: 0 0 17px;
+  font-size: 23px;
+  font-weight: 800;
+  color: #174d50;
+}
+
+.contacto-card-whatsapp h2 {
+  color: #08794e;
+}
+
+.contacto-card-email h2 {
+  color: #40345f;
+}
+
+.contacto-card h3 {
+  margin: 0 0 5px;
+  color: #172c35;
+  font-size: 19px;
+  font-weight: 750;
+}
+
+.contacto-card p {
+  margin: 0 0 23px;
+  color: #52666a;
+  font-size: 14px;
+}
+
+/* Etiqueta Más Rápido */
+
+.contacto-fast-label {
+  position: absolute;
+  top: -17px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 9px 18px;
+  border-radius: 25px;
+  background: linear-gradient(90deg, #0aa878, #6bdc59);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 3px 9px rgba(0, 130, 70, 0.2);
+}
+
+/* Botones */
+
+.contacto-outline-btn,
+.contacto-whatsapp-btn {
+  width: 100%;
+  min-height: 43px;
+  box-sizing: border-box;
+  margin-top: auto;
+  border-radius: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 700;
+  transition: 0.25s;
+}
+
+.contacto-outline-btn {
+  border: 1px solid #91b9bd;
+  background: rgba(255, 255, 255, 0.5);
+  color: #315c62;
+}
+
+.contacto-outline-btn:hover {
+  background: #ffffff;
+  border-color: #268e9b;
+}
+
+.contacto-whatsapp-btn {
+  background: linear-gradient(90deg, #08a879, #61d94d);
+  color: white;
+  box-shadow: 0 5px 12px rgba(0, 150, 85, 0.2);
+}
+
+.contacto-whatsapp-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+}
+
+/* Información inferior */
+
+.contacto-extra {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 15px 20px;
+  background: rgba(255, 255, 255, 0.75);
+  color: #263d35;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.contacto-extra p {
+  margin: 5px 0;
+}
+
+.contacto-extra strong {
+  color: #08734a;
+}
+
+.contacto-extra a {
+  color: #08734a;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.contacto-extra a:hover {
+  text-decoration: underline;
+}
+
+/* Adaptación a celulares y tablets */
+
+@media (max-width: 900px) {
+  .contacto-cards {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 35px 15px;
+  }
+
+  .contacto-card {
+    min-height: 320px;
+  }
+}
+
+@media (max-width: 600px) {
+  .contacto-page {
+    padding: 15px 12px 25px;
+  }
+
+  .contacto-banner {
+    min-height: 95px;
+    padding: 15px;
+  }
+
+  .contacto-banner h1 {
+    font-size: 24px;
+  }
+
+  .contacto-banner p {
+    font-size: 13px;
+  }
+
+  .contacto-star {
+    font-size: 32px;
+  }
+
+  .contacto-card {
+    padding: 30px 18px 22px;
+  }
+}

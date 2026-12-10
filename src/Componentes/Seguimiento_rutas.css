@@ -1,0 +1,99 @@
+
+.seguimiento-page {
+  padding: 25px;
+  background: #f5f8f5;
+  min-height: 100vh;
+  color: #153b20;
+}
+
+.seguimiento-header h1 {
+  color: #176127;
+  margin-top: 20px;
+}
+
+.seguimiento-header button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #176127;
+  color: white;
+  cursor: pointer;
+}
+
+.seguimiento-estadisticas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.seguimiento-estadisticas div {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #dce9dd;
+}
+
+.seguimiento-estadisticas strong {
+  font-size: 28px;
+  color: #176127;
+}
+
+.seguimiento-estadisticas span {
+  margin-top: 5px;
+}
+
+.mapa-contenedor {
+  width: 100%;
+  height: 550px;
+  border-radius: 15px;
+  overflow: hidden;
+  border: 2px solid #dce9dd;
+}
+
+.mapa-santa-cruz {
+  width: 100%;
+  height: 100%;
+}
+
+.camion-marcador {
+  font-size: 28px;
+  background: transparent;
+  border: none;
+}
+
+.centrar-mapa {
+  position: absolute;
+  z-index: 1000;
+  top: 12px;
+  right: 12px;
+  padding: 10px;
+  background: white;
+  border: 1px solid #176127;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.lista-camiones {
+  margin-top: 25px;
+}
+
+.lista-camiones article {
+  background: white;
+  padding: 15px;
+  margin: 12px 0;
+  border-radius: 10px;
+  border-left: 4px solid #176127;
+}
+
+@media (max-width: 650px) {
+  .seguimiento-estadisticas {
+    grid-template-columns: 1fr;
+  }
+
+  .mapa-contenedor {
+    height: 420px;
+  }
+}
