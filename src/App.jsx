@@ -13,6 +13,8 @@ import Contacto from './Componentes/Contacto';
 import ReportesEstadisticas from './Componentes/ReportesEstadisticas';
 import OptimizacionRutas from './Componentes/Optimizacion_rutas';
 
+import camionTelefono from './assets/camion_telefono.jpeg';
+
 import './App.css';
 
 function App() {
@@ -327,13 +329,17 @@ function App() {
 
           <section id="inicio" className="hero-full">
 
-            <div
-              className="hero-bg-photo"
-              style={{
-                backgroundImage: `url(${heroBannerImg})`
-              }}
-            />
+         <picture className="hero-bg-photo">
+  <source
+    media="(max-width: 600px)"
+    srcSet={camionTelefono}
+  />
 
+  <img
+    src={heroBannerImg}
+    alt="Camión transportando caña de azúcar"
+  />
+</picture>
             <div className="corner-curve" />
 
             <div className="hero-text-box">

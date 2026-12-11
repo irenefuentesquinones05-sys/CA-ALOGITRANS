@@ -773,3 +773,259 @@ body,
   transform: translateY(-5px);
   transition: 0.3s ease;
 }
+
+
+
+
+
+/* ==========================================
+   DISEÑO RESPONSIVE PARA CELULARES
+   MENÚ, BOTONES E IMAGEN PRINCIPAL
+========================================== */
+
+@media (max-width: 600px) {
+
+  /* ===== BARRA PRINCIPAL ===== */
+
+  .top-navbar {
+    width: 100%;
+    height: auto;
+    min-height: auto;
+    padding: 12px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    overflow: visible;
+  }
+
+  /* ===== LOGO ===== */
+
+  .brand-box {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+  }
+
+  /* ===== MENÚ DE NAVEGACIÓN ===== */
+
+  .nav-menu {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-items: center;
+    align-items: center;
+    gap: 10px 5px;
+    overflow: visible;
+    padding: 0 3px;
+  }
+
+  .nav-menu a,
+  .nav-menu button {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 9px 3px;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: break-word;
+    font-size: 14px;
+    box-sizing: border-box;
+  }
+
+  /* ===== BOTONES DE SESIÓN Y REGISTRO ===== */
+
+  .header-actions {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 0 5px;
+  }
+
+  .header-actions button {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* ===== IMAGEN Y PORTADA PRINCIPAL ===== */
+
+  .hero-full {
+    width: 100%;
+    min-height: 600px;
+    height: auto;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .hero-bg-photo {
+    width: 100%;
+    height: 100%;
+    background-size: 100% 100%;
+    background-position: center center;
+    background-repeat: no-repeat;
+  }
+
+  /* ===== TEXTO DE LA PORTADA ===== */
+
+  .hero-text-box {
+    width: 100%;
+    max-width: 100%;
+    padding: 20px 15px;
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+  .hero-text-box h1 {
+    font-size: clamp(25px, 7vw, 36px);
+    line-height: 1.15;
+  }
+
+  .hero-text-box h2 {
+    font-size: clamp(17px, 4.5vw, 23px);
+  }
+
+  .hero-text-box p {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  /* ===== BOTÓN COMENZAR ===== */
+
+  .hero-text-box button {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* ===== SERVICIOS ===== */
+
+  .services-full {
+    width: 100%;
+    padding: 20px 12px;
+    box-sizing: border-box;
+  }
+
+  .four-cards-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+  }
+
+  .card-service {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+}
+
+
+/* ==========================================
+   CELULARES PEQUEÑOS
+========================================== */
+
+@media (max-width: 380px) {
+
+  .top-navbar {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+
+  .nav-menu {
+    gap: 8px 3px;
+  }
+
+  .nav-menu a,
+  .nav-menu button {
+    font-size: 12px;
+    padding: 8px 2px;
+  }
+
+  .header-actions {
+    gap: 7px;
+  }
+
+  .hero-full {
+    min-height: 550px;
+  }
+
+  .hero-text-box {
+    padding: 15px 10px;
+  }
+
+  .hero-text-box h1 {
+    font-size: 25px;
+  }
+
+  .hero-text-box p {
+    font-size: 14px;
+  }
+
+  .four-cards-row {
+    grid-template-columns: 1fr;
+  }
+
+}
+   
+
+/* =====================================
+   IMAGEN DE PORTADA
+===================================== */
+
+.hero-bg-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.hero-bg-photo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* =====================================
+   AJUSTE PARA CELULARES
+===================================== */
+
+@media (max-width: 600px) {
+  .hero-bg-photo img {
+    object-position: center center;
+  }
+}
+
+/* =====================================
+   TEXTOS DE BENEFICIOS EN CELULARES
+===================================== */
+
+
+@media (max-width: 600px) {
+
+  .feature-pill > span:last-child {
+    color: #17251a !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+
+    text-shadow:
+      0 0 3px #ffffff,
+      0 0 7px #ffffff,
+      1px 1px 2px rgba(255, 255, 255, 0.9) !important;
+  }
+
+}
+
+
+
+

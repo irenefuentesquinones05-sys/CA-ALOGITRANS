@@ -270,13 +270,15 @@
 }
 
 /* IMAGEN DERECHA CON CURVA */
+/* IMAGEN INFERIOR AMPLIADA SIN ESPACIOS VERDES */
+
 .por-que-imagen-contenedor {
   position: relative;
   width: 100%;
   height: 100%;
   min-height: 220px;
   overflow: hidden;
-  /* Curva hacia la izquierda manteniendo espacio a la derecha para el texto */
+  background: transparent;
   clip-path: ellipse(115% 130% at 98% 50%);
 }
 
@@ -287,7 +289,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: right center;
+  object-position: 35% center;
+  transform: scale(0.90);
   display: block;
 }
 
@@ -345,9 +348,9 @@
     height: 220px;
   }
 
-  .por-que-imagen-contenedor img {
-    object-position: right center;
-  }
+ .por-que-imagen-contenedor img {
+  object-position: 88% center;
+}
 }
 
 /* ================= RESPONSIVE (CELULARES) ================= */
@@ -382,4 +385,29 @@
   .por-que-frase p {
     font-size: 21px;
   }
+}
+
+
+/* ==========================================
+   BORDE BLANCO SUAVE EN LAS LETRAS
+========================================== */
+
+.nosotros-banner-contenido h1 {
+  text-shadow:
+    0 0 2px rgba(255, 255, 255, 0.95),
+    0 0 4px rgba(255, 255, 255, 0.75),
+    1px 1px 2px rgba(255, 255, 255, 0.65) !important;
+}
+
+.nosotros-banner-contenido h1 span {
+  text-shadow:
+    0 0 2px rgba(255, 255, 255, 0.95),
+    0 0 4px rgba(255, 255, 255, 0.75) !important;
+}
+
+.nosotros-banner-contenido p {
+  text-shadow:
+    0 0 2px rgba(255, 255, 255, 0.9),
+    0 0 4px rgba(255, 255, 255, 0.65),
+    1px 1px 2px rgba(255, 255, 255, 0.6) !important;
 }

@@ -867,3 +867,113 @@
   text-align: center;
   color: #17623d;
 }
+
+
+
+
+/* ==========================================
+   CORRECCIÓN DE PLANES PARA CELULARES
+========================================== */
+
+@media screen and (max-width: 700px) {
+
+  .plans-section {
+    width: 100% !important;
+    padding: 15px 12px !important;
+    overflow: visible !important;
+  }
+
+  .plans-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 35px 15px !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+  }
+
+  /* UNA TARJETA DEBAJO DE OTRA */
+  .plans-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    max-width: 400px !important;
+    gap: 35px !important;
+    margin: 0 auto !important;
+  }
+
+  /* TARJETAS */
+  .plan-card,
+  .plan-card.popular {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: auto !important;
+    height: auto !important;
+    box-sizing: border-box !important;
+    padding: 30px 22px 25px !important;
+    transform: none !important;
+  }
+
+  .plan-card:hover,
+  .plan-card.popular:hover {
+    transform: none !important;
+  }
+
+  /* TÍTULOS */
+  .plan-card h2 {
+    font-size: 21px !important;
+  }
+
+  /* DESCRIPCIONES */
+  .plan-description {
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    min-height: auto !important;
+  }
+
+  /* PRECIOS */
+  .plan-price {
+    font-size: 32px !important;
+  }
+
+  /* BENEFICIOS */
+  .plan-benefits {
+    gap: 15px !important;
+  }
+
+  .plan-benefits li {
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+  }
+
+  .benefit-check {
+    width: 22px !important;
+    height: 22px !important;
+    min-width: 22px !important;
+  }
+
+  /* BOTONES */
+  .plan-button {
+    font-size: 15px !important;
+    padding: 14px !important;
+  }
+
+}
+
+/* AJUSTE PARA CELULARES PEQUEÑOS */
+
+@media screen and (max-width: 380px) {
+
+  .plans-container {
+    padding: 30px 12px !important;
+  }
+
+  .plan-card,
+  .plan-card.popular {
+    padding: 28px 16px 22px !important;
+  }
+
+  .plans-intro h1 {
+    font-size: 34px !important;
+  }
+
+}

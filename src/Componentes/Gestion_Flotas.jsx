@@ -2,8 +2,8 @@
 import { useEffect, useState } from 'react';
 import './Gestion_Flotas.css';
 
-// Estados disponibles para cada camión
-const estadosDisponibles = ['En carga', 'En ruta', 'Entregado'];
+// Estados disponibles
+const estadosDisponibles = ['En carga', 'En ruta', 'Finalizado'];
 
 // Camiones iniciales
 const camionesIniciales = [
@@ -14,7 +14,9 @@ const camionesIniciales = [
     carga: '28 TN',
     origen: 'Montero',
     destino: 'Yapacaní',
-    estado: 'En carga'
+    estado: 'En carga',
+    horaPartida: null,
+    horaLlegada: null
   },
   {
     id: 2,
@@ -23,7 +25,9 @@ const camionesIniciales = [
     carga: '30 TN',
     origen: 'Santa Cruz',
     destino: 'Montero',
-    estado: 'En ruta'
+    estado: 'En ruta',
+    horaPartida: null,
+    horaLlegada: null
   }
 ];
 
@@ -36,13 +40,49 @@ const formularioVacio = {
   estado: 'En carga'
 };
 
+// Convertir fechas a formato legible
+const formatearFecha = (fecha) => {
+  if (!fecha) return 'Pendiente';
+
+  const fechaValida = new Date(fecha);
+
+  if (Number.isNaN(fechaValida.getTime())) {
+    return 'No registrada';
+  }
+
+  return fechaValida.toLocaleString('es-BO', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: true
+  });
+};
+
 export default function GestionFlotas({ onVolverInicio }) {
 
-  // Cargar los camiones guardados en el navegador
+  // Cargar camiones guardados
   const [camiones, setCamiones] = useState(() => {
     try {
       const guardados = localStorage.getItem('canaLogiTrans_flotas');
-      return guardados ? JSON.parse(guardados) : camionesIniciales;
+
+      if (guardados) {
+        const datos = JSON.parse(guardados);
+
+        return datos.map((camion) => ({
+          ...camion,
+          estado:
+            camion.estado === 'Entregado'
+              ? 'Finalizado'
+              : camion.estado,
+          horaPartida: camion.horaPartida || null,
+          horaLlegada: camion.horaLlegada || null
+        }));
+      }
+
+      return camionesIniciales;
     } catch {
       return camionesIniciales;
     }
@@ -52,35 +92,47 @@ export default function GestionFlotas({ onVolverInicio }) {
   const [mostrarFormulario, setMostrarFormulario] = useState(false);
   const [idEditando, setIdEditando] = useState(null);
 
-  // Guardar automáticamente los cambios
+  // Guardar automáticamente
   useEffect(() => {
-    localStorage.setItem('canaLogiTrans_flotas', JSON.stringify(camiones));
+    localStorage.setItem(
+      'canaLogiTrans_flotas',
+      JSON.stringify(camiones)
+    );
   }, [camiones]);
 
-  // Calcular las cantidades de cada estado
+  // Cantidades
   const totalCamiones = camiones.length;
-  const totalCarga = camiones.filter(c => c.estado === 'En carga').length;
-  const totalRuta = camiones.filter(c => c.estado === 'En ruta').length;
-  const totalEntregados = camiones.filter(c => c.estado === 'Entregado').length;
 
-  // Actualizar los campos del formulario
+  const totalCarga = camiones.filter(
+    camion => camion.estado === 'En carga'
+  ).length;
+
+  const totalRuta = camiones.filter(
+    camion => camion.estado === 'En ruta'
+  ).length;
+
+  const totalFinalizados = camiones.filter(
+    camion => camion.estado === 'Finalizado'
+  ).length;
+
+  // Cambiar campos del formulario
   const manejarCambio = (e) => {
     const { name, value } = e.target;
 
-    setFormulario({
-      ...formulario,
+    setFormulario(actual => ({
+      ...actual,
       [name]: value
-    });
+    }));
   };
 
-  // Abrir formulario para registrar un camión
+  // Abrir registro
   const abrirRegistro = () => {
     setFormulario(formularioVacio);
     setIdEditando(null);
     setMostrarFormulario(true);
   };
 
-  // Registrar o guardar modificaciones
+  // Registrar o editar camión
   const guardarCamion = (e) => {
     e.preventDefault();
 
@@ -94,18 +146,28 @@ export default function GestionFlotas({ onVolverInicio }) {
     };
 
     if (idEditando !== null) {
-      setCamiones(camiones.map(camion =>
-        camion.id === idEditando
-          ? { ...camion, ...datos }
-          : camion
-      ));
+      setCamiones(actuales =>
+        actuales.map(camion =>
+          camion.id === idEditando
+            ? { ...camion, ...datos }
+            : camion
+        )
+      );
     } else {
       const nuevoCamion = {
         id: Date.now(),
-        ...datos
+        ...datos,
+        horaPartida:
+          datos.estado === 'En ruta'
+            ? new Date().toISOString()
+            : null,
+        horaLlegada:
+          datos.estado === 'Finalizado'
+            ? new Date().toISOString()
+            : null
       };
 
-      setCamiones([...camiones, nuevoCamion]);
+      setCamiones(actuales => [...actuales, nuevoCamion]);
     }
 
     setFormulario(formularioVacio);
@@ -113,7 +175,7 @@ export default function GestionFlotas({ onVolverInicio }) {
     setMostrarFormulario(false);
   };
 
-  // Cargar los datos de un camión para editarlo
+  // Editar camión
   const editarCamion = (camion) => {
     setFormulario({
       numero: camion.numero,
@@ -127,37 +189,75 @@ export default function GestionFlotas({ onVolverInicio }) {
     setIdEditando(camion.id);
     setMostrarFormulario(true);
 
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
   };
 
-  // Eliminar un camión
+  // Eliminar camión
   const eliminarCamion = (id) => {
     const confirmar = window.confirm(
       '¿Estás seguro de eliminar este camión?'
     );
 
     if (confirmar) {
-      setCamiones(camiones.filter(camion => camion.id !== id));
+      setCamiones(actuales =>
+        actuales.filter(camion => camion.id !== id)
+      );
     }
   };
 
-  // Cambiar el estado de un camión
+  // CAMBIAR ESTADO Y REGISTRAR HORARIOS AUTOMÁTICAMENTE
   const cambiarEstado = (id, nuevoEstado) => {
-    setCamiones(camiones.map(camion =>
-      camion.id === id
-        ? { ...camion, estado: nuevoEstado }
-        : camion
-    ));
+    setCamiones(actuales =>
+      actuales.map(camion => {
+        if (camion.id !== id) return camion;
+
+        const ahora = new Date().toISOString();
+
+        let horaPartida = camion.horaPartida;
+        let horaLlegada = camion.horaLlegada;
+
+        // Cuando comienza el viaje
+        if (nuevoEstado === 'En ruta') {
+          if (camion.estado !== 'En ruta') {
+            horaPartida = ahora;
+            horaLlegada = null;
+          }
+        }
+
+        // Cuando termina el viaje
+        if (nuevoEstado === 'Finalizado') {
+          if (camion.estado !== 'Finalizado') {
+            horaLlegada = ahora;
+
+            // Si no tenía hora de partida,
+            // también registra la partida.
+            if (!horaPartida) {
+              horaPartida = ahora;
+            }
+          }
+        }
+
+        return {
+          ...camion,
+          estado: nuevoEstado,
+          horaPartida,
+          horaLlegada
+        };
+      })
+    );
   };
 
-  // Cancelar el formulario
+  // Cancelar formulario
   const cancelarFormulario = () => {
     setFormulario(formularioVacio);
     setIdEditando(null);
     setMostrarFormulario(false);
   };
 
-  // Dibujito correspondiente al estado
+  // Icono del estado
   const obtenerIconoEstado = (estado) => {
     if (estado === 'En carga') return '📦';
     if (estado === 'En ruta') return '🛣️';
@@ -167,7 +267,7 @@ export default function GestionFlotas({ onVolverInicio }) {
   return (
     <div className="flotas-page">
 
-      {/* ENCABEZADO PRINCIPAL */}
+      {/* ENCABEZADO */}
       <header className="flotas-header">
         <div className="flotas-logo">🚛</div>
 
@@ -186,7 +286,7 @@ export default function GestionFlotas({ onVolverInicio }) {
         </button>
       </header>
 
-      {/* TARJETAS DE RESUMEN CON DIBUJOS */}
+      {/* RESUMEN */}
       <section className="flotas-resumen">
 
         <div className="resumen-card">
@@ -216,14 +316,14 @@ export default function GestionFlotas({ onVolverInicio }) {
         <div className="resumen-card">
           <div className="resumen-icono icono-entregado">✓</div>
           <div className="resumen-contenido">
-            <h3>Entregados</h3>
-            <p>{totalEntregados}</p>
+            <h3>Finalizados</h3>
+            <p>{totalFinalizados}</p>
           </div>
         </div>
 
       </section>
 
-      {/* BOTÓN PARA REGISTRAR CAMIONES */}
+      {/* REGISTRAR CAMIÓN */}
       <div className="flotas-acciones">
         <button
           type="button"
@@ -234,7 +334,7 @@ export default function GestionFlotas({ onVolverInicio }) {
         </button>
       </div>
 
-      {/* FORMULARIO DE REGISTRO Y EDICIÓN */}
+      {/* FORMULARIO */}
       {mostrarFormulario && (
         <form className="form-flota" onSubmit={guardarCamion}>
 
@@ -315,7 +415,7 @@ export default function GestionFlotas({ onVolverInicio }) {
               >
                 {estadosDisponibles.map(estado => (
                   <option key={estado} value={estado}>
-                    {estado}
+                    {obtenerIconoEstado(estado)} {estado}
                   </option>
                 ))}
               </select>
@@ -325,7 +425,9 @@ export default function GestionFlotas({ onVolverInicio }) {
 
           <div className="form-botones">
             <button type="submit" className="btn-guardar">
-              {idEditando !== null ? 'Guardar cambios' : 'Registrar camión'}
+              {idEditando !== null
+                ? 'Guardar cambios'
+                : 'Registrar camión'}
             </button>
 
             <button
@@ -340,7 +442,7 @@ export default function GestionFlotas({ onVolverInicio }) {
         </form>
       )}
 
-      {/* LISTADO DE UNIDADES REGISTRADAS */}
+      {/* LISTADO */}
       <h2 className="titulo-unidades">
         <span></span>
         Unidades registradas
@@ -351,7 +453,9 @@ export default function GestionFlotas({ onVolverInicio }) {
         <div className="flotas-vacio">
           <div>🚛</div>
           <h3>No hay camiones registrados</h3>
-          <p>Presiona "Registrar nuevo camión" para agregar una unidad.</p>
+          <p>
+            Presiona "Registrar nuevo camión" para agregar una unidad.
+          </p>
         </div>
       ) : (
 
@@ -361,7 +465,6 @@ export default function GestionFlotas({ onVolverInicio }) {
 
             <article className="flota-card" key={camion.id}>
 
-              {/* DIBUJO DEL CAMIÓN */}
               <div className="flota-icono">🚛</div>
 
               <h3 className="flota-titulo">
@@ -392,7 +495,30 @@ export default function GestionFlotas({ onVolverInicio }) {
 
               </div>
 
-              {/* SELECTOR DE ESTADO */}
+              {/* HORARIOS DEL VIAJE */}
+              <div className="flota-horarios">
+
+                <div className="horario-item horario-partida">
+                  <span className="horario-icono">🕒</span>
+
+                  <div>
+                    <strong>Hora de partida</strong>
+                    <p>{formatearFecha(camion.horaPartida)}</p>
+                  </div>
+                </div>
+
+                <div className="horario-item horario-llegada">
+                  <span className="horario-icono">🏁</span>
+
+                  <div>
+                    <strong>Hora de llegada</strong>
+                    <p>{formatearFecha(camion.horaLlegada)}</p>
+                  </div>
+                </div>
+
+              </div>
+
+              {/* ESTADO */}
               <div className="flota-estado">
                 <strong>Estado actual:</strong>
 
@@ -417,7 +543,7 @@ export default function GestionFlotas({ onVolverInicio }) {
                 </select>
               </div>
 
-              {/* BOTONES DE ACCIÓN */}
+              {/* BOTONES */}
               <div className="flota-botones">
 
                 <button
